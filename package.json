@@ -1,0 +1,27 @@
+{
+  "name": "taiwan-rail-delay-notifier",
+  "version": "1.0.0",
+  "description": "基於 Cloudflare Serverless 的台鐵誤點客製化通知 LINE 機器人",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create taiwan-rail-notifier-db",
+    "db:migrate": "wrangler d1 execute taiwan-rail-notifier-db --file=./schema.sql",
+    "db:migrate:local": "wrangler d1 execute taiwan-rail-notifier-db --local --file=./schema.sql",
+    "tail": "wrangler tail"
+  },
+  "keywords": [
+    "cloudflare-workers",
+    "line-bot",
+    "taiwan-rail",
+    "tdx-api",
+    "serverless"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^3.91.0"
+  }
+}

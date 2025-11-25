@@ -1,0 +1,47 @@
+# =============================================================================
+# 台鐵誤點通知 LINE 機器人 - Cloudflare Workers 設定檔
+# =============================================================================
+
+name = "taiwan-rail-delay-notifier"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+# =============================================================================
+# 環境變數 (機密資訊請使用 wrangler secret put 設定)
+# =============================================================================
+# 需要設定的 Secrets:
+# - LINE_CHANNEL_ACCESS_TOKEN: LINE Messaging API 的 Channel Access Token
+# - LINE_CHANNEL_SECRET: LINE Messaging API 的 Channel Secret
+# - TDX_CLIENT_ID: 交通部 TDX API 的 Client ID
+# - TDX_CLIENT_SECRET: 交通部 TDX API 的 Client Secret
+
+[vars]
+ENVIRONMENT = "production"
+
+# =============================================================================
+# D1 資料庫綁定
+# =============================================================================
+[[d1_databases]]
+binding = "DB"
+database_name = "taiwan-rail-notifier-db"
+database_id = "your-database-id-here"  # 執行 npm run db:create 後替換
+
+# =============================================================================
+# Cron 排程觸發器 - 每分鐘執行一次
+# =============================================================================
+[triggers]
+crons = ["* * * * *"]
+
+# =============================================================================
+# 開發環境設定
+# =============================================================================
+[env.development]
+name = "taiwan-rail-delay-notifier-dev"
+
+[env.development.vars]
+ENVIRONMENT = "development"
+
+[[env.development.d1_databases]]
+binding = "DB"
+database_name = "taiwan-rail-notifier-db"
+database_id = "your-database-id-here"  # 執行 npm run db:create 後替換
